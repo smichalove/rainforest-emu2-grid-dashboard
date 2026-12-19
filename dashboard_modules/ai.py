@@ -221,8 +221,10 @@ def fetch_gemini_summary(
             "prompt": prompt,
             "stream": False,
             "options": {
-                "num_predict": 150,
-                "temperature": 0.2
+                "num_predict": 1024,
+                "num_ctx": 8192,
+                "temperature": 0.2,
+                "repeat_penalty": 1.15
             }
         }
         try:
@@ -244,7 +246,7 @@ def fetch_gemini_summary(
             import os
             # Initialize client. Use Vertex AI if service account credentials are set up.
             if "GOOGLE_APPLICATION_CREDENTIALS" in os.environ:
-                project = gcp_project_id or os.environ.get("GOOGLE_CLOUD_PROJECT") or "mutua-477100"
+                project = gcp_project_id or os.environ.get("GOOGLE_CLOUD_PROJECT") or ""
                 location = os.environ.get("GOOGLE_CLOUD_LOCATION") or "global"
                 client = genai.Client(vertexai=True, project=project, location=location)
             elif gcp_project_id:

@@ -905,12 +905,13 @@ def query_local_ollama(prompt: str, model: str) -> str:
     payload = {
         "model": model,
         "prompt": prompt,
-        "system": "You are a precise, low-overhead edge AI energy assistant.",
+        "system": "Reconcile, decompose, and audit residential microgrid kW/kWh telemetry, solar PV generation, battery SoC dispatch, and utility net-metering balances strictly from measured logs.",
         "stream": False,
         "options": {
             "num_predict": 2048,
             "num_ctx": 8192,
-            "temperature": 0.1
+            "temperature": 0.1,
+            "repeat_penalty": 1.15
         }
     }
     data = json.dumps(payload).encode('utf-8')
@@ -1457,8 +1458,10 @@ def calculate_analysis_metrics_and_prompts(
             logging.error(f"Failed to read prompt template: {e}")
             
     if not prompt_template:
-        # Fallback template matching the schema of gemma_hybrid_prompt.txt
-        prompt_template = """Baseline Summary (Generated at {baseline_time}):
+        # Lexically steered fallback template matching the schema of gemma_hybrid_prompt.txt
+        prompt_template = """Compare, differentiate, and reconcile live residential microgrid power-flow slopes (dP/dt) and DFT spectral periodicities against the staged baseline summary—quantifying operational anomalies, battery dispatch, and tariff impacts strictly from measured telemetry (zero EV references).
+
+Baseline Summary (Generated at {baseline_time}):
 {baseline_text}
 
 Current Date and Time: {current_time}
@@ -1550,7 +1553,7 @@ Output:
         solar_24h_snr_db=snrs["solar_24h_snr_db"],
         consumption_24h_snr_db=snrs["consumption_24h_snr_db"],
         consumption_12h_snr_db=snrs["consumption_12h_snr_db"],
-        warning_context=f"\nStatistical Anomaly Warnings (Keep these in mind for your analysis):\n{warning_context}" if warning_context else "",
+        warning_context=warning_context,
         batch_interval_hours=batch_interval_hours,
         remaining_lines=remaining_lines
     )
@@ -1564,7 +1567,7 @@ Output:
         except Exception as e:
             logging.error(f"Failed to read DFT prompt template: {e}")
     if not dft_prompt_template:
-        dft_prompt_template = """You are a precise edge AI energy analyst. Write a 2-sentence explanation of these frequency metrics.
+        dft_prompt_template = """Decompose Discrete Fourier Transform (DFT) diurnal harmonics and solar-to-load phase alignment into a concise 2-sentence explanation of these frequency metrics.
 - Solar Diurnal (24h) Amplitude: {solar_24h_amp:.2f} kW
 - Solar Diurnal Peak Hour: {solar_24h_peak_hour}
 - Solar Weather Modulation Factor: {solar_weather_modulation:.2f}
@@ -1750,12 +1753,13 @@ def query_local_ollama_stream(prompt: str, model: str) -> Generator[str, None, N
     payload = {
         "model": model,
         "prompt": prompt,
-        "system": "You are a precise, low-overhead edge AI energy assistant.",
+        "system": "Reconcile, decompose, and audit residential microgrid kW/kWh telemetry, solar PV generation, battery SoC dispatch, and utility net-metering balances strictly from measured logs.",
         "stream": True,
         "options": {
             "num_predict": 2048,
             "num_ctx": 8192,
-            "temperature": 0.1
+            "temperature": 0.1,
+            "repeat_penalty": 1.15
         }
     }
     data = json.dumps(payload).encode('utf-8')

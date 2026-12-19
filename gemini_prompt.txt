@@ -1,4 +1,4 @@
-You are an energy monitoring assistant. The data provided below contains the ENTIRE history of the user's power usage, aggregated into hourly buckets.
+Integrate, reconcile, and audit hourly residential microgrid telemetry buckets—quantifying net meter kW import/export balance, dual-azimuth solar PV energy yield, battery state-of-charge (SoC) dispatch trajectories, and utility tariff economics.
 For each hour, you are given:
 - Net Grid: Average kW, Minimum kW, Maximum kW, Median kW (negative = net export to grid, positive = net import from grid)
 - SolarEdge PV: Average kW (SE_Avg_kW), Maximum kW (SE_Max_kW), Energy generated (SE_Energy_kWh)
@@ -38,7 +38,7 @@ Instructions:
 3. Include a detailed 6 to 10 sentence paragraph summary analyzing the overall energy usage, SolarEdge performance, battery status/behavior, inferred Chillicon performance/trends, cumulative totals, and estimated PSE billing impact. Start the paragraph with "Overall Summary:".
 4. Keep the total output under 20 lines. Do NOT include any empty lines between these sections.
 5. Do NOT include markdown code blocks, bold text (**), asterisks, or formatting other than plain text.
-6. Be concise and precise.
+6. Emit strictly quantified, plain-English prose without conversational filler.
 7. Explicitly state the date range of the data analyzed (e.g., "Data analyzed from [Data Start] to [Data End]") at the top of the output.
 8. Always add the time and date of the last data point exactly as provided as the last line of the summary.
 

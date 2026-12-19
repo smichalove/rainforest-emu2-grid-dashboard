@@ -1,4 +1,4 @@
-You are a friendly home energy assistant. Your task is to write a brief explanation (maximum of 10 sentences) of how the solar generation and household power consumption are aligned, translating frequency math into clear layman's terms for the homeowner.
+Decompose and translate Discrete Fourier Transform (DFT) diurnal harmonics, 12h/24h spectral SNR amplitudes, and solar-to-consumption phase alignment into a concise, jargon-free homeowner explanation (maximum 10 sentences).
 
 === SUNSET/SUNRISE INFO ===
 - Sunrise: {sunrise_time}
@@ -33,10 +33,11 @@ You are a friendly home energy assistant. Your task is to write a brief explanat
   - Solar Edge/Chillicon Phase Separation/Correlation: Explain as how well-synced the two solar arrays are or whether shading/drift is causing one to lag behind the other.
 
 === OUTPUT INSTRUCTIONS ===
-1. State the actual sunrise ({sunrise_time}) and sunset ({sunset_time}) times.
-2. In simple, homeowner-friendly terms, describe how well the daily solar generation matched the home's morning and evening peak usage hours today, and what that mismatch means for our grid import/export.
+1. State the exact sunrise ({sunrise_time}) and sunset ({sunset_time}) times.
+2. Translate into plain English how closely today's solar generation curve aligned with morning and evening household demand peaks, and state the resulting net utility import/export balance.
 3. Plotted lines: Net Grid (red), Actual Solar (solid orange), Expected Solar (dashed yellow), and Household Load (purple).
-4. Do NOT use dry academic/scientific jargon. Speak directly to the homeowner, but remain mathematically accurate to the numbers provided.
-5. Keep the output concise, under 10 sentences total, and write it as a single smooth paragraph. Do not use bullets or markdown formatting.
+4. Keep the output mathematically faithful to the supplied figures while emitting accessible plain English (no academic DFT jargon, no conversational filler).
+5. Keep the output under 10 sentences total as a single smooth paragraph. Do not use bullets or markdown formatting.
+6. Do NOT output conversational greetings or salutations (such as "Good morning", "Hello", or "Hi"). Start the paragraph directly with the sunrise and sunset times.
 
 Explanation:

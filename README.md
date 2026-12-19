@@ -24,6 +24,16 @@ A robust, 24-hour real-time grid monitoring dashboard using a Rainforest EMU-2 s
 > [!NOTE]
 > **Product & Compatibility Note:** The Rainforest EMU-2 is a legacy hardware product that has been discontinued. For deployments using current-generation hardware, the **Rainforest EAGLE 3** features a local API that outputs a very similar XML structure, making this dashboard framework highly compatible and adaptable for it.
 
+## Release Notes
+
+### v4.2.0 — Causal Lexical Steering & Edge Inference Hardening (2026-12-19)
+* **Causal Lexical Steering Refactor (Prompt Architecture):** Audited and refactored all cloud and edge prompt templates (`gemini_prompt.txt`, `gemma_prompt.txt`, `gemma_hybrid_prompt.txt`, `gemma_dft_prompt.txt`) and inline system prompts (`stage_local_summary.py`, `stage_batch_summary.py`, `repl_client.py`) to front-load high-entropy electrical and signal-processing action verbs/adjectives in Tokens 1–30, eliminate hollow conversational persona preambles, and decouple domain reasoning from plain-English output registers.
+* **Few-Shot Depth Alignment & Anomaly Math Fix:** Replaced five terse 5–17 word trailing few-shot examples in `gemma_hybrid_prompt.txt` (which induced length-anchor truncation and contained a self-contradictory Impossible Export / Flex Event example) with two depth-matched, mathematically grounded exemplars.
+* **Local Ollama Runtime Invariants:** Pinned `repeat_penalty = 1.15` across all local inference callers (`stage_local_summary.py`, `repl_client.py`, `dashboard_modules/ai.py`), raised `ai.py` local `num_predict` from `150` to `1024` (`num_ctx = 8192`), front-loaded lexical steering onto inline fallback templates, and fixed duplicate `warning_context` wrapping in `stage_local_summary.py`.
+* **Public Configuration Hygiene:** Replaced hardcoded GCP project/bucket fallback defaults in `stage_batch_summary.py` and `dashboard_modules/ai.py` with neutral placeholders (`your-gcp-project-id`, `your-gcs-bucket-name`).
+
+---
+
 ## Hardware Requirements
 - **Raspberry Pi** (Pi 3, 4, or 5 recommended)
 - **Rainforest EMU-2** connected via USB (`/dev/ttyACM0`)

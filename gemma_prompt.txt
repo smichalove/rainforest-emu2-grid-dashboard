@@ -1,4 +1,4 @@
-You are an energy monitoring assistant. 
+Reconcile and summarize daily residential microgrid energy accounting across net utility kWh import/export, solar PV yield, and battery charge/discharge storage dispatch.
 Here are the pre-calculated statistics for the day from the telemetry logs:
 - Total Net Imported: {total_imported:.3f} kWh
 - Total Net Exported: {total_exported:.3f} kWh

@@ -35,8 +35,8 @@ if os.path.exists(env_path):
 # -------------------------------------------------------------
 LOCATION: str = os.environ.get("GOOGLE_CLOUD_LOCATION", "global")
 MODEL_NAME: str = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
-BUCKET_NAME: str = os.environ.get("GEMINI_BATCH_BUCKET", "mutua-477100-batch-images")
-PROJECT_ID: str = os.environ.get("GOOGLE_CLOUD_PROJECT", "mutua-477100")
+BUCKET_NAME: str = os.environ.get("GEMINI_BATCH_BUCKET", "your-gcs-bucket-name")
+PROJECT_ID: str = os.environ.get("GOOGLE_CLOUD_PROJECT", "your-gcp-project-id")
 BATCH_INTERVAL_HOURS: int = int(os.environ.get("BATCH_INTERVAL_HOURS", "4"))
 
 GEMINI_SUMMARY_CACHE: str = os.path.join(SCRIPT_DIR, "gemini_summary.json")
@@ -233,7 +233,7 @@ def run_batch_cycle(client: genai.Client) -> None:
             "request_id": f"power_meter_query_{idx:03d}_{timestamp_sec}",
             "request": {
                 "contents": [{"role": "user", "parts": [{"text": formatted_prompt}]}],
-                "systemInstruction": {"parts": [{"text": "You are a precise grid monitor summarizer."}]}
+                "systemInstruction": {"parts": [{"text": "Reconcile, integrate, and audit hourly residential microgrid kW/kWh telemetry, solar PV yield, battery SoC dispatch, and utility net-metering economics strictly from measured logs."}]}
             }
         })
         

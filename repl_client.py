@@ -348,7 +348,7 @@ def run_repl() -> None:
     loads annotations, handles image inputs, and queries the local server.
     """
     print("==================================================")
-    print("      nvagent - Context-Aware Chat Client")
+    print("      Edge AI - Context-Aware Chat Client")
     print("==================================================")
     print("Instructions:")
     print("  * Type your prompt and press Enter.")
@@ -419,9 +419,8 @@ def run_repl() -> None:
                 compilation.append("No past chat logs found.")
                 
             compilation_str: str = "\n".join(compilation)
-            prompt_text = f"""Please summarize all the historical annotations and past chat logs provided below.
-Focus on identifying key appliance signatures (e.g., kettle, hifi, pressure washer), model events, or hardware usage details.
-Be concise, organized, and homeowner-oriented.
+            prompt_text = f"""Reconcile and synthesize all historical telemetry annotations and past diagnostic chat logs provided below.
+Isolate recurring appliance load signatures (e.g., resistive surges, HVAC duty cycles, amplification plateaus), battery dispatch events, and hardware/gateway incidents into a direct plain-English summary without conversational filler.
 
 {compilation_str}"""
         else:
@@ -535,7 +534,7 @@ Be concise, organized, and homeowner-oriented.
             annotations_str = "No existing annotations found in this 48-hour window."
 
         # Format system prompt context
-        system_context = f"""You are a helpful Edge AI microgrid assistant analyzing electrical telemetry data for Steven's house.
+        system_context = f"""Reconcile, integrate, and audit residential microgrid telemetry—net meter import/export kW flux, solar PV yield, battery state-of-charge (SoC), and inverter charging trajectories.
 The grid import and export values, Solar PV yield, battery state-of-charge (SoC), and charging rates are monitored.
 
 === 48-HOUR TELEMETRY DATA ===
@@ -555,7 +554,7 @@ The grid import and export values, Solar PV yield, battery state-of-charge (SoC)
 1. Analyze the data around specific times if asked (e.g. "peak around 13:30 today" or "yesterday at 19:00").
 2. Connect user queries to the data rows and existing annotations.
 3. If asked, write SQLite or scripting code using the exact schema context defined above.
-4. Be concise, friendly, and homeowner-oriented.
+4. Emit direct, grounded plain-English telemetry answers without conversational filler.
 """
 
         # Build structured message list for Ollama's chat API
@@ -569,7 +568,7 @@ The grid import and export values, Solar PV yield, battery state-of-charge (SoC)
         # Add current user prompt
         messages.append({"role": "user", "content": prompt_text})
 
-        # Prepare request payload for local Ollama chat API on nvagent
+        # Prepare request payload for local Ollama chat API
         payload = {
             "model": OLLAMA_MODEL,
             "messages": messages,
@@ -577,7 +576,8 @@ The grid import and export values, Solar PV yield, battery state-of-charge (SoC)
             "options": {
                 "temperature": DEFAULT_TEMPERATURE,
                 "num_predict": DEFAULT_MAX_NEW_TOKENS,
-                "num_ctx": 8192
+                "num_ctx": 8192,
+                "repeat_penalty": 1.15
             }
         }
 
